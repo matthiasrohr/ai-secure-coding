@@ -1,13 +1,11 @@
 # Security rules: GitLab, Nexus, SSO
 
-The rules refer to these company systems. The hosts are examples. Add every other internal system before use.
-
 ## Company systems
 
 | System | Role | Host |
 |---|---|---|
 | GitLab, self-hosted | Source code, merge requests, CI/CD | `gitlab.example.com` |
-| Nexus | Only source of packages and container images | `nexus.example.com` |
+| Nexus | Packages and container images | `nexus.example.com` |
 | SSO | Identity provider (OpenID Connect) | `sso.example.com` |
 
 Every other system is an external recipient.
@@ -26,11 +24,11 @@ Apply these rules to changes in code, tests, configuration, CI, and infrastructu
 
 - SEC-04 **Explicit fields.** Bind, return, and log only explicitly named fields, never whole request bodies or entities.
 
-- SEC-05 **Secrets.** Keep secrets out of repositories, images, and logs, including CI job logs. In CI, read secrets from GitLab CI/CD variables: masked, or of type file if the value cannot be masked. Mark those used to deploy or publish as protected. No fallback secrets and no shipped default or demo credentials.
+- SEC-05 **Secrets.** Keep secrets out of repositories, images, and logs. In CI, read secrets from GitLab CI/CD variables: masked, or of type file if the value cannot be masked. Mark those used to deploy or publish as protected. No fallback secrets and no shipped default or demo credentials.
 
 ### Permissions and safeguards
 
-- SEC-06 **Least privilege.** Grant only the actions and resources required; no wildcard actions or principals. Give GitLab tokens, Nexus accounts, and SSO clients the narrowest role and scopes; CI jobs that only build get read-only Nexus access.
+- SEC-06 **Least privilege.** Grant only the actions and resources required; no wildcard actions or principals. CI jobs that only build get read-only Nexus access.
 
 - SEC-07 **Fail closed.** Deny the action when security configuration is missing or a security check fails or cannot be completed, including when the SSO server is unreachable.
 
@@ -40,7 +38,7 @@ Apply these rules to changes in code, tests, configuration, CI, and infrastructu
 
 - SEC-09 **Negative tests.** For changes under SEC-01 through SEC-04, also test the forbidden case.
 
-- SEC-10 **Nexus and CI pinning.** Resolve packages and container images only through Nexus. If Nexus does not provide one, ask; never add a public registry. Install agent extensions (skills, plugins, MCP servers) only from the company GitLab or through Nexus. Pin CI includes, components, and images that originate outside the company to a commit SHA or digest, including images pulled through a Nexus proxy.
+- SEC-10 **Nexus and CI pinning.** Resolve packages and container images only through Nexus. If Nexus does not provide one, ask; never add a public registry. Pin CI includes, components, and images that originate outside the company to a commit SHA or digest, including images pulled through a Nexus proxy.
 
 ### Exceptions to code rules
 

@@ -2,7 +2,7 @@
 
 Maintain the company's [security rules](securityrules.md) and [skills](skills) once and build a package for the agent your team uses. The rules are pilot proposals.
 
-[securityrules-company.md](securityrules-company.md) is an example of a company adaptation for self-hosted GitLab, Nexus, and SSO. The build reads only `securityrules.md`; to adopt the example, copy its content there.
+[securityrules-company.md](securityrules-company.md) is an example of a company adaptation for self-hosted GitLab, Nexus, and SSO. The build reads only `securityrules.md`; to adopt the example, copy its content there, replace the example hosts, and list every internal system in its table.
 
 ## Build and try a package
 
