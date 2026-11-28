@@ -36,6 +36,7 @@ The rules steer the agent but enforce nothing. Back them with controls in each p
 | SEC-05 | Secret scanning that rejects pushes. CI secrets stored masked; those used to deploy or publish available only on protected branches. |
 | SEC-06, SEC-10 | Read-only registry credentials for build jobs. Where an internal registry is the only allowed source, package manager configuration and blocked egress to public registries. |
 | SEC-08 | Branch protection, and code owner review for CI configuration. |
+| SEC-11 | Dependency audit in CI that fails on known vulnerabilities. |
 | TASK-02 | Managed agent settings for sandbox, permissions, and hooks that users cannot override. |
 | TASK-05 | Restricted roles for merging, deploying, and publishing. Approval rules in the agent's permission settings. |
 
