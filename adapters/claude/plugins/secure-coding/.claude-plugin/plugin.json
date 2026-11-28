@@ -1,0 +1,6 @@
+{
+  "name": "secure-coding",
+  "version": "0.1.0",
+  "author": { "name": "Application Security" },
+  "description": "Company security rules for design, implementation, and review."
+}

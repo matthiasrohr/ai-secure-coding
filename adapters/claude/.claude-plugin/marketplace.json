@@ -1,0 +1,8 @@
+{
+  "name": "engineering",
+  "metadata": { "description": "Internal tools for software development." },
+  "owner": { "name": "Application Security" },
+  "plugins": [
+    { "name": "secure-coding", "source": "./plugins/secure-coding" }
+  ]
+}
