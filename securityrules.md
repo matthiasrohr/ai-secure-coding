@@ -6,7 +6,7 @@ Apply these rules to changes in code, tests, configuration, CI, and infrastructu
 
 ### Access and data
 
-- SEC-01 **Authorization.** Authenticate every non-public server action, including webhooks. Take user and role from the authenticated identity. Authorize each such action against the specific resource it accesses.
+- SEC-01 **Authorization.** Authenticate every non-public server action, including webhooks. Validate tokens with an established library, never by hand. Take user and role from the authenticated identity. Authorize each such action against the specific resource it accesses.
 
 - SEC-02 **Tenant isolation.** Scope every access to tenant data, including exports, to the tenant of the authenticated identity; in jobs, to the tenant the job runs for.
 

@@ -16,7 +16,7 @@ Apply these rules to changes in code, tests, configuration, CI, and infrastructu
 
 ### Access and data
 
-- SEC-01 **Authorization.** Authenticate every non-public server action. Authenticate users through the SSO; add no local accounts or password stores. Validate signature, issuer, audience, and expiry of each token. Authenticate webhooks by their signature or secret token. Take user and role from the authenticated identity. Authorize each such action against the specific resource it accesses.
+- SEC-01 **Authorization.** Authenticate every non-public server action. Authenticate users through the SSO; add no local accounts or password stores. Validate tokens with an established library, never by hand. Authenticate webhooks by their signature or secret token. Take user and role from the authenticated identity. Authorize each such action against the specific resource it accesses.
 
 - SEC-02 **Tenant isolation.** Scope every access to tenant data, including exports, to the tenant of the authenticated identity; in jobs, to the tenant the job runs for.
 
@@ -24,11 +24,11 @@ Apply these rules to changes in code, tests, configuration, CI, and infrastructu
 
 - SEC-04 **Explicit fields.** Bind, return, and log only explicitly named fields, never whole request bodies or entities.
 
-- SEC-05 **Secrets.** Keep secrets out of repositories, images, and logs. In CI, read secrets from GitLab CI/CD variables: masked, or of type file if the value cannot be masked. Mark those used to deploy or publish as protected. No fallback secrets and no shipped default or demo credentials.
+- SEC-05 **Secrets.** Keep secrets out of repositories, images, and logs. In CI, read secrets from GitLab CI/CD variables. No fallback secrets and no shipped default or demo credentials.
 
 ### Permissions and safeguards
 
-- SEC-06 **Least privilege.** Grant only the actions and resources required; no wildcard actions or principals. CI jobs that only build get read-only Nexus access.
+- SEC-06 **Least privilege.** Grant only the actions and resources required; no wildcard actions or principals. CI jobs that only build use read-only Nexus credentials.
 
 - SEC-07 **Fail closed.** Deny the action when security configuration is missing or a security check fails or cannot be completed, including when the SSO server is unreachable.
 
