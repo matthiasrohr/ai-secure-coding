@@ -10,7 +10,7 @@ The security rules are in your instructions. If they are missing, stop and tell 
 ## Before the first edit
 
 1. Identify the caller, the data or state affected, and who receives the result.
-2. Use `threat-modeling` if the design needs a rule exception. Also use it when rules and feature requirements leave permissions, data sharing, limits on amounts or repetitions, or step order undecided.
+2. Settle a needed rule exception or an open decision on permissions, data sharing, limits on amounts or repetitions, or step order with the user. Use `threat-modeling` for that only if the user asks for it or the feature already has a threat model.
 3. List the applicable SEC rule and requirement IDs. If none apply, say so and finish here.
 4. Find where each rule or requirement is enforced. Apply it on every affected path, including reports and background jobs.
 

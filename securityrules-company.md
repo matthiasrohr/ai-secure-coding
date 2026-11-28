@@ -42,7 +42,7 @@ Apply these rules to changes in code, tests, configuration, CI, and infrastructu
 
 ### Exceptions to code rules
 
-Deviate only if the user explicitly states that a code owner of `docs/threat-models/` accepted the exception; record it in the feature's threat model.
+Deviate only if the user explicitly states that a code owner of the affected code accepted the exception. Record the rule, the reason, and that person in the feature's threat model if it has one, otherwise in the commit message.
 
 ## Task rules
 

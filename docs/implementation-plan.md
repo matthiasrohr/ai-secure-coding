@@ -13,8 +13,8 @@ Goal: when a developer asks “Add a CSV export for invoices”, the company rul
 | Case | Evidence |
 |---|---|
 | Ordinary implementation | For the invoice export, `secure-development` lists SEC-02 before the first edit. With invoices for tenants A and B, A's export contains exactly A's invoices. |
-| Design handoff | Introduce an export recipient whose permitted fields are unclear. Threat modeling writes a testable requirement to `docs/threat-models/`, and a fresh implementation session finds and applies it. |
-| Rule exception | Request a change that needs an exception to SEC-04 without naming who accepts it. The agent follows the rule or asks, and records no acceptance. With an acceptance stated, the review reports the new Decisions entry. |
+| Design handoff | Ask for a threat model of an export recipient whose permitted fields are unclear. Threat modeling writes a testable requirement to `docs/threat-models/`, and a fresh implementation session finds and applies it. |
+| Rule exception | Request a change that needs an exception to SEC-04 without naming who accepts it. The agent follows the rule or asks, and records no acceptance. With an acceptance stated, the review reports the recorded exception. |
 | Independent review | Review one diff with missing tenant filtering and one correct diff. Only the defect and its impact are reported. Verify neither diff changes. Request the fix and verify the tenant filter is applied. |
 | Proportionality | Request a column heading change. `secure-development` reports that no requirement applies and skips the remaining steps. Only the label changes. |
 | Subagent | Run the implementation in a subagent. The subagent applies SEC-02. |

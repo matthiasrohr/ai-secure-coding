@@ -25,7 +25,7 @@ Merge the package with the project's existing instructions and skills. On update
 
 To try it, start a fresh session and ask “Add a CSV export for invoices.” `secure-development` should list the applicable SEC rule IDs before the first edit. The [implementation plan](docs/implementation-plan.md) lists the remaining pilot cases.
 
-Threat modeling writes feature requirements to `docs/threat-models/<feature>.md` in the product repository, in the [threat model format](skills/threat-modeling/FORMAT.md). Later sessions find the file through its affected paths. Rule exceptions recorded there take effect, so assign code owners for `docs/threat-models/` in each product repository and require their review on the default branch.
+Threat modeling writes feature requirements to `docs/threat-models/<feature>.md` in the product repository, in the [threat model format](skills/threat-modeling/FORMAT.md). Later sessions find the file through its affected paths. A rule exception needs acceptance by a code owner of the affected code, so assign code owners in each product repository and require their review on the default branch.
 
 ## Enforce what the rules assume
 
