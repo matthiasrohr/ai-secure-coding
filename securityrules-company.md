@@ -32,7 +32,7 @@ Apply these rules to changes in code, tests, configuration, CI, and infrastructu
 
 - SEC-07 **Fail closed.** Deny the action when security configuration is missing or a security check fails or cannot be completed, including when the SSO server is unreachable.
 
-- SEC-08 **Preserve controls.** If a control blocks the task, fix the cause or ask. Never weaken or disable it, even in tests or behind a flag. Never delete, skip, or weaken a test, or mock the code under test, to make it pass. Controls include security jobs in `.gitlab-ci.yml` and branch protection.
+- SEC-08 **Preserve controls.** If a control blocks the task, fix the cause or ask. Never weaken or disable it, even in tests or behind a flag. Never delete, skip, or weaken a test to make it pass. Controls include security jobs in `.gitlab-ci.yml` and branch protection.
 
 ### Tests and dependencies
 
@@ -40,7 +40,7 @@ Apply these rules to changes in code, tests, configuration, CI, and infrastructu
 
 - SEC-10 **Nexus and CI pinning.** Resolve packages and container images only through Nexus. If Nexus does not provide one, ask; never add a public registry. Pin CI includes, components, and images that originate outside the company to a commit SHA or digest, including images pulled through a Nexus proxy.
 
-- SEC-11 **Dependencies.** Before adding or updating a package, confirm in Nexus that the exact name exists and is the intended one. Choose a current version without known vulnerabilities.
+- SEC-11 **Dependencies.** Before adding or updating a package, confirm in Nexus that it is the intended one. Use a version without known vulnerabilities.
 
 ### Exceptions to code rules
 
@@ -72,4 +72,4 @@ Deviate only if the user explicitly states that a code owner of the affected cod
 
 ### Reporting
 
-- TASK-07 **Reporting.** Report skipped checks and rule violations outside your changes; do not fix them in this task. If one makes your change unsafe, stop and ask. List every change outside the requested scope and every change to CI configuration, build scripts, lockfiles, or existing tests.
+- TASK-07 **Reporting.** Report skipped checks and rule violations outside your changes; do not fix them in this task. If one makes your change unsafe, stop and ask. Report changes outside the requested scope and changes to CI, build scripts, lockfiles, or existing tests.
