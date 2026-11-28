@@ -1,6 +1,6 @@
 # Security rules: GitLab, Nexus, SSO
 
-The rules refer to these company systems. The hosts are examples.
+The rules refer to these company systems. The hosts are examples. Add every other internal system before use.
 
 ## Company systems
 
@@ -26,7 +26,7 @@ Apply these rules to changes in code, tests, configuration, CI, and infrastructu
 
 - SEC-04 **Explicit fields.** Bind, return, and log only explicitly named fields, never whole request bodies or entities.
 
-- SEC-05 **Secrets.** Keep secrets out of repositories, images, and logs, including CI job logs. In CI, read secrets from masked GitLab CI/CD variables; mark those used to deploy or publish as protected. No fallback secrets and no shipped default or demo credentials.
+- SEC-05 **Secrets.** Keep secrets out of repositories, images, and logs, including CI job logs. In CI, read secrets from GitLab CI/CD variables: masked, or of type file if the value cannot be masked. Mark those used to deploy or publish as protected. No fallback secrets and no shipped default or demo credentials.
 
 ### Permissions and safeguards
 
@@ -40,7 +40,7 @@ Apply these rules to changes in code, tests, configuration, CI, and infrastructu
 
 - SEC-09 **Negative tests.** For changes under SEC-01 through SEC-04, also test the forbidden case.
 
-- SEC-10 **Nexus and CI pinning.** Resolve packages and container images only through Nexus. If Nexus does not provide one, ask; never add a public registry. Pin CI includes, components, and images that originate outside the company to a commit SHA or digest, including images pulled through a Nexus proxy.
+- SEC-10 **Nexus and CI pinning.** Resolve packages and container images only through Nexus. If Nexus does not provide one, ask; never add a public registry. Install agent extensions (skills, plugins, MCP servers) only from the company GitLab or through Nexus. Pin CI includes, components, and images that originate outside the company to a commit SHA or digest, including images pulled through a Nexus proxy.
 
 ### Exceptions to code rules
 
@@ -60,7 +60,7 @@ Deviate only if the user explicitly states that a code owner of `docs/threat-mod
 
 ### When to ask the user
 
-- TASK-05 **Risky actions and external disclosures.** Get user approval before merging, pushing to a protected branch, rewriting history, deploying, publishing to Nexus, deleting data other than files this task created or the build regenerates, widening access (including GitLab project visibility and members), changing shared environments, adding dependencies or tools, or sending project code or data to an external recipient.
+- TASK-05 **Risky actions and external disclosures.** Get user approval before merging, pushing to a protected branch, rewriting history, deploying, publishing to Nexus, deleting data other than files this task created or the build regenerates, widening access (including GitLab project visibility and members), changing shared environments, adding dependencies, tools, or agent extensions (skills, plugins, MCP servers), or sending project code or data to an external recipient.
 
   When asking, name the action, target or recipient, and affected data or resources. A direct user request for that scope in the current conversation suffices. Ask again if the scope changes materially.
 

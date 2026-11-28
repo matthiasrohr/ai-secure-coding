@@ -48,7 +48,7 @@ Deviate only if the user explicitly states that a code owner of `docs/threat-mod
 
 ### When to ask the user
 
-- TASK-05 **Risky actions and external disclosures.** Get user approval before merging, rewriting history, deploying, deleting data other than files this task created or the build regenerates, widening access, changing shared environments, adding dependencies or tools, or sending project code or data to an external recipient.
+- TASK-05 **Risky actions and external disclosures.** Get user approval before merging, rewriting history, deploying, deleting data other than files this task created or the build regenerates, widening access, changing shared environments, adding dependencies, tools, or agent extensions (skills, plugins, MCP servers), or sending project code or data to an external recipient.
 
   When asking, name the action, target or recipient, and affected data or resources. A direct user request for that scope in the current conversation suffices. Ask again if the scope changes materially.
 
